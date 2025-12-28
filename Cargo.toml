@@ -1,0 +1,75 @@
+[package]
+name = "tpack"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+
+anyhow = "1.0"
+aes-gcm = "0.10"
+flate2 = "1.0"
+rand = "0.8"
+colored = "2"
+clap = { version = "4.5.53", features = ["derive"] }
+
+serde_json = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+
+winapi = { version = "0.3", features = ["synchapi", "winbase", "securitybaseapi", "processthreadsapi", "handleapi", "winuser", "libloaderapi", "winnt", "errhandlingapi", "minwindef", "memoryapi"] }
+
+ntapi = "0.4"
+
+
+[build-dependencies]
+winres = "0.1"
+
+
+[lib]
+name = "modules"
+path = "src/lib.rs"
+
+
+
+
+[[bin]]
+
+name = "pe_parser"
+path = "src/pe_parser.rs"
+
+
+
+
+
+
+
+
+[[bin]]
+
+name = "local_shellcode_stomper"
+path = "src/templates_src/local_shellcode_stomper.rs"
+
+
+[[bin]]
+
+name = "remote_shellcode_stomper"
+path = "src/templates_src/remote_shellcode_stomper.rs"
+
+
+
+[[bin]]
+
+name = "remote_shellcode_hollower"
+path = "src/templates_src/remote_shellcode_hollower.rs"
+
+
+
+[[bin]]
+
+name = "local_dll_reflective_loader"
+path = "src/templates_src/local_dll_reflective_loader.rs"
+
+
+[[bin]]
+
+name = "local_exe_reflective_loader"
+path = "src/templates_src/local_exe_reflective_loader.rs"

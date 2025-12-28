@@ -1,0 +1,35 @@
+[
+  {
+    "name": "stomper",
+    "target_process": true,
+    "remote": true,
+    "local": true,
+    "description": "Remote Function stomping via memory patching. The template Allocates RWX memory in target process, injects payload, and overwrites NtQuerySystemTime entry with jumps to injected shellcode.",    "shellcode": true,
+    "pe": false
+
+  },
+
+  {
+    "name": "hollower",
+    "target_process": true,
+    "remote": true,
+    "local": false,
+    "description": "Remote Process Hollowing - A process injection variant where the template creates a suspended process pointing to legitimate code, then hollows out the thread's context to redirect execution to injected shellcode",
+    "shellcode": true,
+    "pe": false
+  },
+  
+  
+  {
+    "name": "reflective-loader",
+    "target_process": true,
+    "remote": false,
+    "local": true,
+    "description": "A custom PE loader that manually parses and maps portable executable files (EXE-DLL) directly into memory without using the Windows loader.",
+    "shellcode": false,
+    "pe": true
+
+  }
+
+
+]
